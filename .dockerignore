@@ -1,0 +1,35 @@
+# ============================================================
+# .dockerignore — files to exclude from the Docker image
+# ============================================================
+# Works exactly like .gitignore but for Docker builds.
+# Anything listed here is NOT copied into the image.
+# Keeps the image lean and fast to build.
+
+# The dataset — 150MB, not needed at runtime
+creditcard.csv
+
+# Training code — the API only needs the saved model, not how it was made
+phase1.py
+
+# Python cache files — auto-generated, not needed
+__pycache__/
+*.pyc
+*.pyo
+
+# Local database — the container will create a fresh one
+predictions.db
+
+# Git files
+.git/
+.gitignore
+
+# Environment files — never put secrets in a Docker image
+.env
+*.env
+
+# macOS junk
+.DS_Store
+
+# Any other large files you don't want in the image
+*.csv
+*.ipynb
