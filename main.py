@@ -262,3 +262,28 @@ def stats():
         "fraud_rate": round(fraud_count / total, 4) if total > 0 else 0,
         "avg_latency_ms": round(avg_latency, 2) if avg_latency else 0
     }
+@app.get("/predictions")
+def get_predictions(limit: int = 100):
+    """Return recent predictions as JSON for the dashboard."""
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.cursor()
+    cursor.execute("""
+        SELECT timestamp, amount, prediction, confidence, latency_ms
+        FROM predictions
+        ORDER BY id DESC
+        LIMIT ?
+    """, (limit,))
+    rows = cursor.fetchall()
+    conn.close()
+    return {
+        "predictions": [
+            {
+                "timestamp": r[0],
+                "amount": r[1],
+                "prediction": r[2],
+                "confidence": r[3],
+                "latency_ms": r[4]
+            }
+            for r in rows
+        ]
+    }
